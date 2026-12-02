@@ -6,4 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Ulak.DTO\Ulak.Dto.csproj" />
+  </ItemGroup>
+
 </Project>

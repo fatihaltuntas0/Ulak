@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36930.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulak.Entity", "Ulak.Entity\Ulak.Entity.csproj", "{94A1F71A-07E5-4510-8885-22F2EEA11A2B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulak.DataAccess", "Ulak.DataAccess\Ulak.DataAccess.csproj", "{5465E628-BF42-4E9E-9FC4-A5D0DED5DB4A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulak.Business", "Ulak.Business\Ulak.Business.csproj", "{64680DEB-1975-4C50-A887-B592E4B1E888}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulak.API", "Ulak.API\Ulak.API.csproj", "{61D4B686-D0BA-45A9-ADD4-E5DBF1324971}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulak.WebUI", "Ulak.WebUI\Ulak.WebUI.csproj", "{B6AEE73E-655A-4490-953B-B345A591EC34}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulak.Dto", "Ulak.DTO\Ulak.Dto.csproj", "{44B43D28-6460-4158-BAF2-D448DA0090CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulak.Tests", "Ulak.Tests\Ulak.Tests.csproj", "{A1B186C7-DBEA-461A-83F3-B42AC44E5551}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{94A1F71A-07E5-4510-8885-22F2EEA11A2B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94A1F71A-07E5-4510-8885-22F2EEA11A2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94A1F71A-07E5-4510-8885-22F2EEA11A2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94A1F71A-07E5-4510-8885-22F2EEA11A2B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5465E628-BF42-4E9E-9FC4-A5D0DED5DB4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5465E628-BF42-4E9E-9FC4-A5D0DED5DB4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5465E628-BF42-4E9E-9FC4-A5D0DED5DB4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5465E628-BF42-4E9E-9FC4-A5D0DED5DB4A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{64680DEB-1975-4C50-A887-B592E4B1E888}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{64680DEB-1975-4C50-A887-B592E4B1E888}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{64680DEB-1975-4C50-A887-B592E4B1E888}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{64680DEB-1975-4C50-A887-B592E4B1E888}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61D4B686-D0BA-45A9-ADD4-E5DBF1324971}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61D4B686-D0BA-45A9-ADD4-E5DBF1324971}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61D4B686-D0BA-45A9-ADD4-E5DBF1324971}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61D4B686-D0BA-45A9-ADD4-E5DBF1324971}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6AEE73E-655A-4490-953B-B345A591EC34}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6AEE73E-655A-4490-953B-B345A591EC34}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6AEE73E-655A-4490-953B-B345A591EC34}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6AEE73E-655A-4490-953B-B345A591EC34}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44B43D28-6460-4158-BAF2-D448DA0090CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44B43D28-6460-4158-BAF2-D448DA0090CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44B43D28-6460-4158-BAF2-D448DA0090CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44B43D28-6460-4158-BAF2-D448DA0090CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B186C7-DBEA-461A-83F3-B42AC44E5551}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B186C7-DBEA-461A-83F3-B42AC44E5551}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B186C7-DBEA-461A-83F3-B42AC44E5551}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B186C7-DBEA-461A-83F3-B42AC44E5551}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C0D441AC-4B9D-463F-91AA-57445514CADA}
+	EndGlobalSection
+EndGlobal

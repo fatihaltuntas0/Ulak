@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Şablon sayfaları · MessageApp</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="">
+  <div class="ma-topbar"></div>
+  <main class="ma-content mx-auto" id="main">
+    <div class="ma-page-head">
+      <div>
+        <h1><span class="ma-brand-mark d-inline-block align-middle me-2" aria-hidden="true"></span>MessageApp arayüz şablonu</h1>
+        <p class="ma-sub">Razor'a aktarılmak üzere hazırlanmış statik sayfalar. Eşleme için RAZOR-MAPPING.md dosyasına bak.</p>
+      </div>
+    </div>
+    <div class="row g-3">
+      <section class="col-md-6 col-lg-4">
+        <div class="ma-card h-100">
+          <h2 class="ma-card-title">Kimlik (_AuthLayout)</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-1">
+            <li><a href="auth/login.html">Giriş</a> <span class="ma-mono text-muted">auth/login.html</span></li><li><a href="auth/register.html">Kayıt</a> <span class="ma-mono text-muted">auth/register.html</span></li><li><a href="auth/forgot-password.html">Şifremi unuttum</a> <span class="ma-mono text-muted">auth/forgot-password.html</span></li><li><a href="auth/reset-password.html">Şifre sıfırlama</a> <span class="ma-mono text-muted">auth/reset-password.html</span></li><li><a href="auth/confirm-email.html">E-posta doğrulama</a> <span class="ma-mono text-muted">auth/confirm-email.html</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="col-md-6 col-lg-4">
+        <div class="ma-card h-100">
+          <h2 class="ma-card-title">Mesajlar (_AppLayout)</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-1">
+            <li><a href="mail/inbox.html">Gelen Kutusu</a> <span class="ma-mono text-muted">mail/inbox.html</span></li><li><a href="mail/sent.html">Gönderilenler</a> <span class="ma-mono text-muted">mail/sent.html</span></li><li><a href="mail/drafts.html">Taslaklar</a> <span class="ma-mono text-muted">mail/drafts.html</span></li><li><a href="mail/starred.html">Önemli</a> <span class="ma-mono text-muted">mail/starred.html</span></li><li><a href="mail/trash.html">Çöp Kutusu</a> <span class="ma-mono text-muted">mail/trash.html</span></li><li><a href="mail/category.html">Kategori klasörü</a> <span class="ma-mono text-muted">mail/category.html</span></li><li><a href="mail/empty.html">Boş klasör</a> <span class="ma-mono text-muted">mail/empty.html</span></li><li><a href="mail/message.html">Mesaj detayı</a> <span class="ma-mono text-muted">mail/message.html</span></li><li><a href="mail/compose.html">Yeni mesaj</a> <span class="ma-mono text-muted">mail/compose.html</span></li><li><a href="mail/draft-edit.html">Taslak düzenleme</a> <span class="ma-mono text-muted">mail/draft-edit.html</span></li><li><a href="mail/reply.html">Yanıtla</a> <span class="ma-mono text-muted">mail/reply.html</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="col-md-6 col-lg-4">
+        <div class="ma-card h-100">
+          <h2 class="ma-card-title">Hesap</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-1">
+            <li><a href="mail/categories.html">Kategoriler</a> <span class="ma-mono text-muted">mail/categories.html</span></li><li><a href="account/profile.html">Profil</a> <span class="ma-mono text-muted">account/profile.html</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="col-md-6 col-lg-4">
+        <div class="ma-card h-100">
+          <h2 class="ma-card-title">Yönetim (Admin)</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-1">
+            <li><a href="admin/dashboard.html">Panel</a> <span class="ma-mono text-muted">admin/dashboard.html</span></li><li><a href="admin/users.html">Kullanıcılar</a> <span class="ma-mono text-muted">admin/users.html</span></li><li><a href="admin/reports.html">Şikayetler</a> <span class="ma-mono text-muted">admin/reports.html</span></li><li><a href="admin/report-detail.html">Şikayet detayı</a> <span class="ma-mono text-muted">admin/report-detail.html</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="col-md-6 col-lg-4">
+        <div class="ma-card h-100">
+          <h2 class="ma-card-title">Hata</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-1">
+            <li><a href="errors/404.html">404</a> <span class="ma-mono text-muted">errors/404.html</span></li><li><a href="errors/error.html">Genel hata</a> <span class="ma-mono text-muted">errors/error.html</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

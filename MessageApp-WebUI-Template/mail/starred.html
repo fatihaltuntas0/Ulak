@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Önemli · MessageApp</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+  <a class="ma-skip" href="#main">İçeriğe geç</a>
+  <!-- LAYOUT:_AppLayout START -->
+  <div class="ma-shell">
+  <!-- VIEWCOMPONENT:Sidebar START (GET /api/mailbox/counts + /api/categories; hata olursa sayılar gizlenir) -->
+  <div class="ma-sidebar-wrap">
+    <aside class="offcanvas-lg offcanvas-start ma-sidebar-oc" tabindex="-1" id="sidebar" aria-label="Kutu menüsü">
+      <div class="offcanvas-header">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Menüyü kapat"></button>
+      </div>
+      <div class="offcanvas-body ma-sidebar">
+        <a class="ma-brand" href="../mail/inbox.html"><span class="ma-brand-mark" aria-hidden="true"></span>MessageApp</a>
+        <a class="btn btn-primary ma-compose-btn" href="../mail/compose.html"><i class="bi bi-pencil-square" aria-hidden="true"></i> Yeni mesaj</a>
+        <nav class="ma-nav" aria-label="Klasörler">
+          <a href="../mail/inbox.html"><i class="bi bi-inbox" aria-hidden="true"></i><span>Gelen Kutusu</span><span class="ma-count is-strong">4<span class="visually-hidden"> okunmamış</span></span></a>
+          <a href="../mail/sent.html"><i class="bi bi-send" aria-hidden="true"></i><span>Gönderilenler</span></a>
+          <a href="../mail/drafts.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Taslaklar</span><span class="ma-count">2<span class="visually-hidden"> taslak</span></span></a>
+          <a href="../mail/starred.html" class="active" aria-current="page"><i class="bi bi-star" aria-hidden="true"></i><span>Önemli</span></a>
+          <a href="../mail/trash.html"><i class="bi bi-trash3" aria-hidden="true"></i><span>Çöp Kutusu</span><span class="ma-count">3<span class="visually-hidden"> mesaj</span></span></a>
+        </nav>
+        <div class="ma-nav-label">Kategoriler</div>
+        <nav class="ma-nav" aria-label="Kategoriler">
+          <a href="../mail/category.html"><span class="ma-cat-dot cat-0" aria-hidden="true"></span><span>İş</span></a>
+<a href="../mail/category.html"><span class="ma-cat-dot cat-1" aria-hidden="true"></span><span>Proje</span></a>
+<a href="../mail/category.html"><span class="ma-cat-dot cat-2" aria-hidden="true"></span><span>Kişisel</span></a>
+<a href="../mail/category.html"><span class="ma-cat-dot cat-3" aria-hidden="true"></span><span>Faturalar</span></a>
+          <a href="../mail/categories.html"><i class="bi bi-sliders" aria-hidden="true"></i><span>Kategorileri yönet</span></a>
+        </nav>
+        <!-- Yalnızca User.IsInRole("Admin") ise -->
+        <div class="ma-nav-label">Yönetim</div>
+        <nav class="ma-nav" aria-label="Yönetim">
+          <a href="../admin/dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Panel</span></a>
+          <a href="../admin/users.html"><i class="bi bi-people" aria-hidden="true"></i><span>Kullanıcılar</span></a>
+          <a href="../admin/reports.html"><i class="bi bi-flag" aria-hidden="true"></i><span>Şikayetler</span><span class="ma-count is-strong">5<span class="visually-hidden"> bekleyen</span></span></a>
+        </nav>
+        <div class="ma-sidebar-foot">Bugün 2 Aralık 2026</div>
+      </div>
+    </aside>
+  </div>
+  <!-- VIEWCOMPONENT:Sidebar END -->
+
+    <div class="ma-main">
+    <header class="ma-topbar">
+      <div class="ma-topbar-inner">
+        <button class="ma-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Menüyü aç"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <form class="ma-search" role="search" method="get" action="../mail/inbox.html">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label class="visually-hidden" for="q">Mesajlarda ara</label>
+          <input class="form-control" id="q" name="Search" type="search" placeholder="Konu veya içerikte ara" value="">
+        </form>
+        <div class="dropdown ms-auto">
+          <button class="btn d-flex align-items-center gap-2 px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="ma-avatar av-1" aria-hidden="true">AY</span>
+            <span class="d-none d-md-inline">Ayşe Yılmaz</span><i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="px-3 py-2 small text-muted">ayse.yilmaz@messageapp.dev</li>
+            <li><a class="dropdown-item" href="../account/profile.html"><i class="bi bi-person" aria-hidden="true"></i> Profil</a></li>
+            <li><a class="dropdown-item" href="../mail/categories.html"><i class="bi bi-tags" aria-hidden="true"></i> Kategoriler</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form method="post" action="../auth/login.html" class="m-0">
+                <!-- @Html.AntiForgeryToken() -->
+                <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Çıkış yap</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+      <main id="main" class="ma-content">
+        <!-- PARTIAL:_Alerts START (TempData["Success"] / TempData["Error"]) -->
+        
+        <!-- PARTIAL:_Alerts END -->
+        <!-- LAYOUT:_AppLayout BODY START (@RenderBody) -->
+        <div class="ma-page-head">
+          <div>
+            <h1>Önemli</h1>
+            <p class="ma-sub">Yıldızladığın mesajlar</p>
+          </div>
+          
+        </div>
+        <!-- PARTIAL:_MessageFilters START (GET, MessageQuery: IsRead, IsStarred, CategoryId, SenderName, Search, From, To, SortDesc; filtreler birlikte kullanılabilir) -->
+        <div class="ma-filters">
+          <a class="ma-chip active" aria-current="true" href="starred.html">Tümü</a>
+          <a class="ma-chip" href="starred.html?IsRead=false">Okunmamış</a>
+          <a class="ma-chip" href="starred.html?IsRead=true">Okunmuş</a>
+          <a class="ma-chip" href="starred.html?IsStarred=true"><i class="bi bi-star" aria-hidden="true"></i> Yıldızlı</a>
+          <button class="ma-chip ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFilters" aria-expanded="false" aria-controls="advancedFilters"><i class="bi bi-funnel" aria-hidden="true"></i> Gelişmiş filtre</button>
+        </div>
+        <div class="collapse" id="advancedFilters">
+          <!-- Çipler mevcut sorguyu korur (Razor: Context.Request.Query + değişen tek parametre); Yıldızlı çipi aç/kapa çalışır. -->
+          <form class="ma-advanced row g-3" method="get" action="starred.html">
+            <input type="hidden" name="Search" value="">
+            <div class="col-md-4">
+              <label class="form-label" for="IsRead">Okunma durumu</label>
+              <select class="form-select" id="IsRead" name="IsRead"><option value="">Tümü</option><option value="false">Okunmamış</option><option value="true">Okunmuş</option></select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="IsStarred" name="IsStarred" value="true">
+                <label class="form-check-label" for="IsStarred">Yalnızca yıldızlı</label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="SenderName">Gönderen adı</label>
+              <input class="form-control" id="SenderName" name="SenderName" placeholder="Örn. Mehmet">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="CategoryId">Kategori</label>
+              <select class="form-select" id="CategoryId" name="CategoryId"><option value="">Tüm kategoriler</option><option>İş</option><option>Proje</option><option>Kişisel</option><option>Faturalar</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="SortDesc">Sıralama</label>
+              <select class="form-select" id="SortDesc" name="SortDesc"><option value="true">Yeniden eskiye</option><option value="false">Eskiden yeniye</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="From">Başlangıç tarihi</label>
+              <input class="form-control" type="date" id="From" name="From">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="To">Bitiş tarihi</label>
+              <input class="form-control" type="date" id="To" name="To">
+              <div class="form-text">Bitiş günü dahildir.</div>
+            </div>
+            <div class="col-md-4 d-flex align-items-end gap-2">
+              <button class="btn btn-primary" type="submit">Filtrele</button>
+              <a class="btn btn-outline-secondary" href="starred.html">Temizle</a>
+            </div>
+          </form>
+        </div>
+        <!-- PARTIAL:_MessageFilters END -->
+        
+        <section class="ma-list" aria-label="Önemli mesajları">
+          <div class="ma-list-head">
+            <span>Sayfa 1 / 1</span>
+            <a class="text-decoration-none" href="?SortDesc=false"><i class="bi bi-sort-down" aria-hidden="true"></i> Yeniden eskiye</a>
+          </div>
+          <!-- PARTIAL:_MessageRow START -->
+          <div class="ma-row is-unread">
+            <a class="ma-row-link" href="message.html" aria-label="Okunmamış: Mehmet Kaya: Re: Sprint 14 demo hazırlığı"></a>
+            <form method="post" action="#" class="ma-star-form" data-demo="true"><!-- @Html.AntiForgeryToken() --><button type="submit" class="ma-star-btn is-on" aria-pressed="true" aria-label="Yıldızı kaldır"><i class="bi bi-star-fill" aria-hidden="true"></i></button></form>
+            <span class="ma-avatar av-2" aria-hidden="true">MK</span>
+            <span class="ma-row-who"><span class="ma-unread-dot" aria-hidden="true"></span><span class="visually-hidden">Okunmamış, </span>Mehmet Kaya</span>
+            <span class="ma-row-main"><span class="ma-row-subject">Re: Sprint 14 demo hazırlığı</span><span class="ma-badge-cat"><span class="ma-cat-dot cat-1" aria-hidden="true"></span><span>Proje</span></span><span class="ma-row-snippet">Demo akışını gözden geçirdim, iki küçük önerim var.</span></span>
+            <span class="ma-row-end"><span class="ma-row-date"><time datetime="2026-12-02T08:48Z">11:48</time></span></span>
+          </div>
+          <!-- PARTIAL:_MessageRow END -->
+          <!-- PARTIAL:_MessageRow START -->
+          <div class="ma-row">
+            <a class="ma-row-link" href="message.html" aria-label="Burak Arslan: Cumartesi kahvaltı?"></a>
+            <form method="post" action="#" class="ma-star-form" data-demo="true"><!-- @Html.AntiForgeryToken() --><button type="submit" class="ma-star-btn is-on" aria-pressed="true" aria-label="Yıldızı kaldır"><i class="bi bi-star-fill" aria-hidden="true"></i></button></form>
+            <span class="ma-avatar av-5" aria-hidden="true">BA</span>
+            <span class="ma-row-who">Burak Arslan</span>
+            <span class="ma-row-main"><span class="ma-row-subject">Cumartesi kahvaltı?</span><span class="ma-badge-cat"><span class="ma-cat-dot cat-2" aria-hidden="true"></span><span>Kişisel</span></span><span class="ma-row-snippet">Saat 10 gibi Moda&#x27;da buluşalım mı?</span></span>
+            <span class="ma-row-end"><span class="ma-row-date"><time datetime="2026-12-01T12:40Z">Dün</time></span></span>
+          </div>
+          <!-- PARTIAL:_MessageRow END -->
+          <!-- PARTIAL:_MessageRow START -->
+          <div class="ma-row">
+            <a class="ma-row-link" href="message.html" aria-label="Can Öztürk: Re: API dokümantasyonu"></a>
+            <form method="post" action="#" class="ma-star-form" data-demo="true"><!-- @Html.AntiForgeryToken() --><button type="submit" class="ma-star-btn is-on" aria-pressed="true" aria-label="Yıldızı kaldır"><i class="bi bi-star-fill" aria-hidden="true"></i></button></form>
+            <span class="ma-avatar av-4" aria-hidden="true">CÖ</span>
+            <span class="ma-row-who">Can Öztürk</span>
+            <span class="ma-row-main"><span class="ma-row-subject">Re: API dokümantasyonu</span><span class="ma-row-snippet">Eksik açıklamaları bu akşam tamamlıyorum.</span></span>
+            <span class="ma-row-end"><span class="ma-row-date"><time datetime="2026-11-30T17:00Z">30 Kas</time></span></span>
+          </div>
+          <!-- PARTIAL:_MessageRow END -->
+        </section>
+        <!-- PARTIAL:_Pager START (TotalCount <= PageSize ise yalnızca özet) -->
+        <div class="ma-pager"><span class="text-muted">3 mesaj</span></div>
+        <!-- PARTIAL:_Pager END -->
+        <!-- LAYOUT:_AppLayout BODY END -->
+      </main>
+    </div>
+  </div>
+  <!-- LAYOUT:_AppLayout END -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

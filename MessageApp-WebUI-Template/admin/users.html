@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kullanıcılar · MessageApp</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+  <a class="ma-skip" href="#main">İçeriğe geç</a>
+  <!-- LAYOUT:_AppLayout START -->
+  <div class="ma-shell">
+  <!-- VIEWCOMPONENT:Sidebar START (GET /api/mailbox/counts + /api/categories; hata olursa sayılar gizlenir) -->
+  <div class="ma-sidebar-wrap">
+    <aside class="offcanvas-lg offcanvas-start ma-sidebar-oc" tabindex="-1" id="sidebar" aria-label="Kutu menüsü">
+      <div class="offcanvas-header">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Menüyü kapat"></button>
+      </div>
+      <div class="offcanvas-body ma-sidebar">
+        <a class="ma-brand" href="../mail/inbox.html"><span class="ma-brand-mark" aria-hidden="true"></span>MessageApp</a>
+        <a class="btn btn-primary ma-compose-btn" href="../mail/compose.html"><i class="bi bi-pencil-square" aria-hidden="true"></i> Yeni mesaj</a>
+        <nav class="ma-nav" aria-label="Klasörler">
+          <a href="../mail/inbox.html"><i class="bi bi-inbox" aria-hidden="true"></i><span>Gelen Kutusu</span><span class="ma-count is-strong">4<span class="visually-hidden"> okunmamış</span></span></a>
+          <a href="../mail/sent.html"><i class="bi bi-send" aria-hidden="true"></i><span>Gönderilenler</span></a>
+          <a href="../mail/drafts.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Taslaklar</span><span class="ma-count">2<span class="visually-hidden"> taslak</span></span></a>
+          <a href="../mail/starred.html"><i class="bi bi-star" aria-hidden="true"></i><span>Önemli</span></a>
+          <a href="../mail/trash.html"><i class="bi bi-trash3" aria-hidden="true"></i><span>Çöp Kutusu</span><span class="ma-count">3<span class="visually-hidden"> mesaj</span></span></a>
+        </nav>
+        <div class="ma-nav-label">Kategoriler</div>
+        <nav class="ma-nav" aria-label="Kategoriler">
+          <a href="../mail/category.html"><span class="ma-cat-dot cat-0" aria-hidden="true"></span><span>İş</span></a>
+<a href="../mail/category.html"><span class="ma-cat-dot cat-1" aria-hidden="true"></span><span>Proje</span></a>
+<a href="../mail/category.html"><span class="ma-cat-dot cat-2" aria-hidden="true"></span><span>Kişisel</span></a>
+<a href="../mail/category.html"><span class="ma-cat-dot cat-3" aria-hidden="true"></span><span>Faturalar</span></a>
+          <a href="../mail/categories.html"><i class="bi bi-sliders" aria-hidden="true"></i><span>Kategorileri yönet</span></a>
+        </nav>
+        <!-- Yalnızca User.IsInRole("Admin") ise -->
+        <div class="ma-nav-label">Yönetim</div>
+        <nav class="ma-nav" aria-label="Yönetim">
+          <a href="../admin/dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Panel</span></a>
+          <a href="../admin/users.html" class="active" aria-current="page"><i class="bi bi-people" aria-hidden="true"></i><span>Kullanıcılar</span></a>
+          <a href="../admin/reports.html"><i class="bi bi-flag" aria-hidden="true"></i><span>Şikayetler</span><span class="ma-count is-strong">5<span class="visually-hidden"> bekleyen</span></span></a>
+        </nav>
+        <div class="ma-sidebar-foot">Bugün 2 Aralık 2026</div>
+      </div>
+    </aside>
+  </div>
+  <!-- VIEWCOMPONENT:Sidebar END -->
+
+    <div class="ma-main">
+    <header class="ma-topbar">
+      <div class="ma-topbar-inner">
+        <button class="ma-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Menüyü aç"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <form class="ma-search" role="search" method="get" action="../mail/inbox.html">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label class="visually-hidden" for="q">Mesajlarda ara</label>
+          <input class="form-control" id="q" name="Search" type="search" placeholder="Konu veya içerikte ara" value="">
+        </form>
+        <div class="dropdown ms-auto">
+          <button class="btn d-flex align-items-center gap-2 px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="ma-avatar av-1" aria-hidden="true">AY</span>
+            <span class="d-none d-md-inline">Ayşe Yılmaz</span><i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="px-3 py-2 small text-muted">ayse.yilmaz@messageapp.dev</li>
+            <li><a class="dropdown-item" href="../account/profile.html"><i class="bi bi-person" aria-hidden="true"></i> Profil</a></li>
+            <li><a class="dropdown-item" href="../mail/categories.html"><i class="bi bi-tags" aria-hidden="true"></i> Kategoriler</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form method="post" action="../auth/login.html" class="m-0">
+                <!-- @Html.AntiForgeryToken() -->
+                <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Çıkış yap</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+      <main id="main" class="ma-content">
+        <!-- PARTIAL:_Alerts START (TempData["Success"] / TempData["Error"]) -->
+        
+        <!-- PARTIAL:_Alerts END -->
+        <!-- LAYOUT:_AppLayout BODY START (@RenderBody) -->
+        <div class="ma-page-head">
+          <div><h1>Kullanıcılar</h1><p class="ma-sub">248 kullanıcı · 17 pasif</p></div>
+        </div>
+        <form class="ma-advanced row g-3 mt-0 mb-3" method="get" action="users.html">
+          <div class="col-md-6">
+            <label class="form-label" for="UserSearch">Ara</label>
+            <input class="form-control" id="UserSearch" name="Search" type="search" placeholder="Ad, soyad veya e-posta">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="IsActive">Durum</label>
+            <select class="form-select" id="IsActive" name="IsActive"><option value="">Tümü</option><option value="true">Aktif</option><option value="false">Pasif</option></select>
+          </div>
+          <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary w-100" type="submit">Filtrele</button></div>
+        </form>
+        <div class="ma-table">
+          <table class="table">
+            <thead><tr><th scope="col">Kullanıcı</th><th scope="col">Roller</th><th scope="col">Durum</th><th scope="col">Kayıt</th><th scope="col" class="text-end">İşlemler</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><span class="ma-avatar av-1" aria-hidden="true">AY</span><div class="min-w-0"><div class="fw-medium">Ayşe Yılmaz <span class="badge text-bg-primary">Sen</span></div><div class="small text-muted ma-truncate">ayse.yilmaz@messageapp.dev</div></div></div></td>
+                <td><span class="badge text-bg-dark">Admin</span> <span class="badge text-bg-light border">User</span></td>
+                <td><span class="ma-status ok">Aktif</span></td>
+                <td class="ma-mono">12.09.2026</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#rolesModal" data-name="Ayşe Yılmaz" data-action="#" data-roles="Admin,User"><i class="bi bi-shield-lock" aria-hidden="true"></i> Roller</button>
+                  <span class="d-inline-block" tabindex="0" title="Kendi hesabını pasif yapamazsın"><button class="btn btn-sm btn-outline-secondary" type="button" disabled>Pasif yap</button></span>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><span class="ma-avatar av-2" aria-hidden="true">MK</span><div class="min-w-0"><div class="fw-medium">Mehmet Kaya</div><div class="small text-muted ma-truncate">mehmet.kaya@messageapp.dev</div></div></div></td>
+                <td><span class="badge text-bg-light border">User</span></td>
+                <td><span class="ma-status ok">Aktif</span></td>
+                <td class="ma-mono">14.09.2026</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#rolesModal" data-name="Mehmet Kaya" data-action="#" data-roles="User"><i class="bi bi-shield-lock" aria-hidden="true"></i> Roller</button>
+                  <form class="d-inline" method="post" action="#" data-demo="true"><!-- @Html.AntiForgeryToken() --><button class="btn btn-sm btn-outline-secondary" type="submit">Pasif yap</button></form>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><span class="ma-avatar av-3" aria-hidden="true">ZD</span><div class="min-w-0"><div class="fw-medium">Zeynep Demir</div><div class="small text-muted ma-truncate">zeynep.demir@messageapp.dev</div></div></div></td>
+                <td><span class="badge text-bg-dark">Admin</span> <span class="badge text-bg-light border">User</span></td>
+                <td><span class="ma-status ok">Aktif</span></td>
+                <td class="ma-mono">15.09.2026</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#rolesModal" data-name="Zeynep Demir" data-action="#" data-roles="Admin,User"><i class="bi bi-shield-lock" aria-hidden="true"></i> Roller</button>
+                  <form class="d-inline" method="post" action="#" data-demo="true"><!-- @Html.AntiForgeryToken() --><button class="btn btn-sm btn-outline-secondary" type="submit">Pasif yap</button></form>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><span class="ma-avatar av-4" aria-hidden="true">CÖ</span><div class="min-w-0"><div class="fw-medium">Can Öztürk</div><div class="small text-muted ma-truncate">can.ozturk@messageapp.dev</div></div></div></td>
+                <td><span class="badge text-bg-light border">User</span></td>
+                <td><span class="ma-status ok">Aktif</span></td>
+                <td class="ma-mono">02.10.2026</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#rolesModal" data-name="Can Öztürk" data-action="#" data-roles="User"><i class="bi bi-shield-lock" aria-hidden="true"></i> Roller</button>
+                  <form class="d-inline" method="post" action="#" data-demo="true"><!-- @Html.AntiForgeryToken() --><button class="btn btn-sm btn-outline-secondary" type="submit">Pasif yap</button></form>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><span class="ma-avatar av-5" aria-hidden="true">RE</span><div class="min-w-0"><div class="fw-medium">Reklam Ekibi</div><div class="small text-muted ma-truncate">kampanya@reklam-ornek.dev</div></div></div></td>
+                <td><span class="badge text-bg-light border">User</span></td>
+                <td><span class="ma-status off">Pasif</span></td>
+                <td class="ma-mono">18.10.2026</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#rolesModal" data-name="Reklam Ekibi" data-action="#" data-roles="User"><i class="bi bi-shield-lock" aria-hidden="true"></i> Roller</button>
+                  <form class="d-inline" method="post" action="#" data-demo="true"><!-- @Html.AntiForgeryToken() --><button class="btn btn-sm btn-outline-success" type="submit">Aktif yap</button></form>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><span class="ma-avatar av-6" aria-hidden="true">EŞ</span><div class="min-w-0"><div class="fw-medium">Elif Şahin</div><div class="small text-muted ma-truncate">elif.sahin@messageapp.dev</div></div></div></td>
+                <td><span class="badge text-bg-light border">User</span></td>
+                <td><span class="ma-status ok">Aktif</span></td>
+                <td class="ma-mono">03.11.2026</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#rolesModal" data-name="Elif Şahin" data-action="#" data-roles="User"><i class="bi bi-shield-lock" aria-hidden="true"></i> Roller</button>
+                  <form class="d-inline" method="post" action="#" data-demo="true"><!-- @Html.AntiForgeryToken() --><button class="btn btn-sm btn-outline-secondary" type="submit">Pasif yap</button></form>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><span class="ma-avatar av-5" aria-hidden="true">BA</span><div class="min-w-0"><div class="fw-medium">Burak Arslan</div><div class="small text-muted ma-truncate">burak.arslan@messageapp.dev</div></div></div></td>
+                <td><span class="badge text-bg-light border">User</span></td>
+                <td><span class="ma-status ok">Aktif</span></td>
+                <td class="ma-mono">21.11.2026</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#rolesModal" data-name="Burak Arslan" data-action="#" data-roles="User"><i class="bi bi-shield-lock" aria-hidden="true"></i> Roller</button>
+                  <form class="d-inline" method="post" action="#" data-demo="true"><!-- @Html.AntiForgeryToken() --><button class="btn btn-sm btn-outline-secondary" type="submit">Pasif yap</button></form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- PARTIAL:_Pager START (PagedResult<T>: Page, PageSize, TotalCount) -->
+        <nav class="ma-pager" aria-label="Sayfalama">
+          <span class="text-muted">1–20 / 248 kullanıcı</span>
+          <ul class="pagination pagination-sm">
+            <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Önceki</span></span></li>
+            <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+            <li class="page-item"><a class="page-link" href="?page=2">2</a></li>
+            <li class="page-item"><a class="page-link" href="?page=3">3</a></li>
+            <li class="page-item"><a class="page-link" href="?page=2"><i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Sonraki</span></a></li>
+          </ul>
+        </nav>
+        <!-- PARTIAL:_Pager END -->
+        <!-- LAYOUT:_AppLayout BODY END -->
+      </main>
+    </div>
+  </div>
+  <!-- LAYOUT:_AppLayout END -->
+  <!-- PARTIAL:_RolesModal START (PUT /api/admin/users/{id}/roles; son Admin'in rolü kaldırılamaz) -->
+  <div class="modal fade" id="rolesModal" tabindex="-1" aria-labelledby="rolesTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" method="post" action="#" data-demo="true">
+        <!-- @Html.AntiForgeryToken() -->
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="rolesTitle">Rolleri düzenle: <span data-slot="name">kullanıcı</span></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="roleUser" name="Roles" value="User" checked><label class="form-check-label" for="roleUser">User · mesajlaşma ve profil</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="roleAdmin" name="Roles" value="Admin"><label class="form-check-label" for="roleAdmin">Admin · yönetim paneli</label></div>
+          <p class="form-text mt-3 mb-0">Sistemde en az bir Admin kalmalıdır.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+          <button type="submit" class="btn btn-primary">Rolleri kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- PARTIAL:_RolesModal END -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

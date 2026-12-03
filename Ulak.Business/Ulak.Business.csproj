@@ -16,7 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Ulak.DataAccess\Ulak.DataAccess.csproj" />
-    <ProjectReference Include="..\Ulak.DTO\Ulak.Dto.csproj" />
+    <ProjectReference Include="..\Ulak.Dto\Ulak.Dto.csproj" />
   </ItemGroup>
 
 </Project>

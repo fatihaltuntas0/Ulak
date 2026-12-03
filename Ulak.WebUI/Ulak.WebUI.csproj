@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Ulak.DTO\Ulak.Dto.csproj" />
+    <ProjectReference Include="..\Ulak.Dto\Ulak.Dto.csproj" />
   </ItemGroup>
 
 </Project>

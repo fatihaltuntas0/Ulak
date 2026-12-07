@@ -1,3 +1,4 @@
+using Ulak.API.Extensions;
 using Ulak.API.Middleware;
 using Ulak.Business.Extensions;
 using Ulak.DataAccess.Extensions;
@@ -10,6 +11,7 @@ builder.Services.AddDataAccessExt(builder.Configuration);
 builder.Services.AddBusinessExt();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddOptionsExt(builder.Configuration);
 
 builder.Services.AddControllers(options =>
 {

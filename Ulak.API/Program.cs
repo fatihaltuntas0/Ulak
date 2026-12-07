@@ -1,6 +1,8 @@
 using Ulak.API.Extensions;
 using Ulak.API.Middleware;
+using Ulak.API.Services;
 using Ulak.Business.Extensions;
+using Ulak.Business.Services;
 using Ulak.DataAccess.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +14,8 @@ builder.Services.AddBusinessExt();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddOptionsExt(builder.Configuration);
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 builder.Services.AddControllers(options =>
 {

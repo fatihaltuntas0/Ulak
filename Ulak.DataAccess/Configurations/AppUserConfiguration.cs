@@ -13,6 +13,7 @@ namespace Ulak.DataAccess.Configurations
             builder.Property(u => u.ProfilePhotoUrl).HasMaxLength(500);
             builder.Property(u => u.IsActive).HasDefaultValue(true);
             builder.Property(u => u.IsGuest).HasDefaultValue(false);
+            builder.HasIndex(u => u.NormalizedEmail).IsUnique();
         }
     }
 }

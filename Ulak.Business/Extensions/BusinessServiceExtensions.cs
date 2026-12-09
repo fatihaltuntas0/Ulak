@@ -2,6 +2,8 @@
 using Mapster;
 using MapsterMapper;
 using Microsoft.Extensions.DependencyInjection;
+using Ulak.DataAccess.Contexts;
+using Ulak.Entity.Entities;
 
 namespace Ulak.Business.Extensions
 {
@@ -17,6 +19,23 @@ namespace Ulak.Business.Extensions
 
             services.AddSingleton(mapsterConfig);
             services.AddScoped<IMapper, ServiceMapper>();
+
+            services.AddIdentityCore<AppUser>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+
+                options.Password.RequiredLength = 8;
+                options.Password.RequireDigit = true;
+                options.Password.RequireLowercase = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireNonAlphanumeric = false;
+
+                options.Lockout.AllowedForNewUsers = true;
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+            })
+                .AddRoles<AppRole>()
+                .AddEntityFrameworkStores<AppDbContext>();
 
             return services;
         }

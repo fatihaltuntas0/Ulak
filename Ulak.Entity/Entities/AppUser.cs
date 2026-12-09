@@ -10,6 +10,9 @@ namespace Ulak.Entity.Entities
         public string? ProfilePhotoUrl { get; set; }
         public bool IsActive { get; set; } = true;
 
+        public bool IsGuest { get; set; }
+        public DateTime? ExpiresAt { get; set; }
+
         //IAuditable
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }

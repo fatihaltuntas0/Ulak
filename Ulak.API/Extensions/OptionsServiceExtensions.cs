@@ -11,6 +11,11 @@ namespace Ulak.API.Extensions
                 .ValidateDataAnnotations()
                 .ValidateOnStart();
 
+            services.AddOptions<SeedOptions>()
+                .Bind(configuration.GetSection(SeedOptions.SectionName))
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
+
             return services;
         }
     }

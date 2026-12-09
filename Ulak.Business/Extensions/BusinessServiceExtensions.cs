@@ -2,6 +2,7 @@
 using Mapster;
 using MapsterMapper;
 using Microsoft.Extensions.DependencyInjection;
+using Ulak.Business.Services;
 using Ulak.DataAccess.Contexts;
 using Ulak.Entity.Entities;
 
@@ -36,6 +37,8 @@ namespace Ulak.Business.Extensions
             })
                 .AddRoles<AppRole>()
                 .AddEntityFrameworkStores<AppDbContext>();
+
+            services.AddScoped<IdentitySeeder>();
 
             return services;
         }

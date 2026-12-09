@@ -25,6 +25,12 @@ builder.Services.AddControllers(options =>
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    await scope.ServiceProvider.GetRequiredService<IdentitySeeder>().SeedAsync();
+}
+
 app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.

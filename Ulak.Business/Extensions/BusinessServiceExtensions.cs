@@ -38,6 +38,12 @@ namespace Ulak.Business.Extensions
                 .AddRoles<AppRole>()
                 .AddEntityFrameworkStores<AppDbContext>();
 
+            services.Scan(scan => scan
+                .FromAssemblyOf<TokenService>()
+                .AddClasses(c => c.Where(t => t.Name.EndsWith("Service")))
+                .AsImplementedInterfaces()
+                .WithScopedLifetime());
+
             services.AddScoped<IdentitySeeder>();
 
             return services;
